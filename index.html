@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐟</text></svg>">
+  <title>台灣常見釣魚 YouTube 儀表板</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --panel: #fffdf8;
+      --panel-2: #f7f2e7;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #ddd4c2;
+      --accent: #1d6b57;
+      --accent-2: #c26a2d;
+      --accent-3: #2f5fa7;
+      --danger: #a94442;
+      --shadow: 0 12px 30px rgba(50, 40, 20, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(194,106,45,0.12), transparent 22%),
+        radial-gradient(circle at left 20%, rgba(29,107,87,0.12), transparent 18%),
+        linear-gradient(180deg, #f8f5ef 0%, var(--bg) 100%);
+    }
+    .shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    .toolbar {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 1200px;
+    }
+    .toolbar-search-wrap {
+      display: flex;
+      gap: 6px;
+    }
+    .toolbar-search-input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.95);
+      color: var(--text);
+      font-size: 14px;
+      min-width: 0;
+    }
+    .toolbar-search-btn {
+      background: var(--accent-2);
+      color: white;
+      border: none;
+      padding: 0 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .toolbar-search-btn:hover {
+      background: #d47a38;
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-card {
+      background: white;
+      border-radius: 24px;
+      padding: 32px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      margin: 16px;
+    }
+    .modal-card h2 { margin-top: 0; color: var(--text); }
+    .modal-field { margin-bottom: 20px; }
+    .modal-field label { display: block; margin-bottom: 8px; font-weight: 700; color: var(--muted); }
+    .modal-field input { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+    .btn-secondary { background: #eee; color: var(--text); border: none; padding: 10px 18px; border-radius: 12px; cursor: pointer; font-weight: 600; }
+    .btn-secondary:hover { background: #e2e2e2; }
+    .btn-primary { background: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 12px; cursor: pointer; font-weight: 700; }
+    .btn-primary:hover { background: #175948; }
+    .hero {
+      background: linear-gradient(135deg, rgba(29,107,87,0.95), rgba(47,95,167,0.92));
+      color: white;
+      border-radius: 24px;
+      padding: 28px 28px 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .author-credit {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.1);
+      padding: 8px 16px;
+      border-radius: 18px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.2);
+      z-index: 10;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -8% -35% auto;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+    .hero-meta {
+      margin-top: 12px;
+      color: rgba(255,255,255,0.88);
+      font-size: 14px;
+    }
+    .toolbar {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 960px;
+    }
+    .field {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 16px;
+      padding: 12px;
+      backdrop-filter: blur(8px);
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: rgba(255,255,255,0.82);
+    }
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.95);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .content {
+      margin-top: 22px;
+      display: grid;
+      gap: 18px;
+    }
+    .stats-grid,
+    .two-col {
+      display: grid;
+      gap: 18px;
+    }
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .panel h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .subhead {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .stat-card {
+      padding: 18px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .stat-label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .stat-value {
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .chart-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .section-actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .more-button {
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .more-button:hover {
+      background: #efe7d9;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(0, 240px) minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+    }
+    .bar-label {
+      font-size: 14px;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .bar-label.clickable {
+      cursor: pointer;
+      color: var(--accent-3);
+      font-weight: 700;
+    }
+    .bar-label.clickable:hover {
+      text-decoration: underline;
+      color: var(--accent);
+    }
+    .bar-track {
+      position: relative;
+      height: 16px;
+      background: #efe7d9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #39a586);
+    }
+    .bar-value {
+      min-width: 84px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .trend-wrap {
+      margin-top: 16px;
+      width: 100%;
+      max-width: 100%;
+    }
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 16px;
+    }
+    .trend-svg {
+      width: 100%;
+      height: 240px;
+      display: block;
+      overflow: visible;
+    }
+    .trend-grid {
+      stroke: #e9e0d0;
+      stroke-width: 1;
+    }
+    .trend-path {
+      fill: none;
+      stroke: var(--accent-3);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .trend-dot {
+      fill: white;
+      stroke: var(--accent-3);
+      stroke-width: 2;
+    }
+    .trend-label {
+      fill: var(--muted);
+      font-size: 11px;
+    }
+    .trend-value {
+      font-size: 12px;
+      font-weight: 800;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 1px rgba(255,255,255,0.8));
+    }
+    .trend-value.max { fill: var(--accent); }
+    .trend-value.min { fill: var(--danger); }
+    .trend-value.latest { fill: var(--accent-3); }
+    .video-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+    .video-table th,
+    .video-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .video-table th {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .video-table a {
+      color: var(--accent-3);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .video-table a:hover { text-decoration: underline; }
+    .empty {
+      margin-top: 14px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #faf6ee;
+      color: var(--muted);
+      text-align: center;
+      border: 1px dashed var(--line);
+    }
+    .channel-panels {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .panel-toolbar {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: minmax(260px, 380px);
+      gap: 12px;
+    }
+    .panel-field {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .panel-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+    .panel-field select {
+      border: 1px solid var(--line);
+      background: white;
+    }
+    .footnote {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(244, 241, 234, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(3px);
+    }
+    .loading-overlay.active { display: flex; }
+    .loading-card {
+      background: rgba(255,255,255,0.96);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px 26px;
+      min-width: 240px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 4px solid #d8d0c2;
+      border-top-color: var(--accent);
+      margin: 0 auto 12px;
+      animation: spin 0.9s linear infinite;
+    }
+    .loading-text {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .error-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #fce9e7;
+      color: var(--danger);
+      border: 1px solid #f1c6c1;
+    }
+    .error-banner.active { display: block; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .trend-wrap::-webkit-scrollbar,
+    .table-wrap::-webkit-scrollbar {
+      height: 6px;
+    }
+    .trend-wrap::-webkit-scrollbar-track,
+    .table-wrap::-webkit-scrollbar-track {
+      background: rgba(0,0,0,0.05);
+      border-radius: 3px;
+    }
+    .trend-wrap::-webkit-scrollbar-thumb,
+    .table-wrap::-webkit-scrollbar-thumb {
+      background: rgba(29,107,87,0.22);
+      border-radius: 3px;
+    }
+    .trend-wrap::-webkit-scrollbar-thumb:hover,
+    .table-wrap::-webkit-scrollbar-thumb:hover {
+      background: rgba(29,107,87,0.4);
+    }
+
+    @media (max-width: 1100px) {
+      .stats-grid,
+      .two-col,
+      .channel-panels,
+      .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      select,
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      textarea {
+        font-size: 16px !important;
+      }
+
+      .toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .toolbar > .field:last-child {
+        grid-column: span 2;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .two-col,
+      .channel-panels,
+      .panel-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .panel {
+        padding: 14px 12px;
+        border-radius: 16px;
+      }
+      .author-credit {
+        position: static;
+        width: 100%;
+        text-align: left;
+        margin-top: 12px;
+        margin-bottom: 16px;
+      }
+      .bar-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px 12px;
+        align-items: center;
+      }
+      .bar-label {
+        grid-column: 1;
+        grid-row: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+      }
+      .bar-value {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: right;
+      }
+      .bar-track {
+        grid-column: 1 / span 2;
+        grid-row: 2;
+      }
+      .trend-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .trend-svg {
+        min-width: 550px;
+        width: 100%;
+      }
+      .hero { padding: 24px 18px 18px; }
+      .shell { padding: 18px 14px 32px; }
+      .video-table {
+        display: table !important;
+        width: 100% !important;
+        font-size: 13px;
+      }
+      .video-table th,
+      .video-table td {
+        padding: 8px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <div class="loading-text" id="loadingText">載入儀表板資料中...</div>
+    </div>
+  </div>
+  <div class="shell">
+    <section class="hero">
+      <h1>台灣常見釣魚 YouTube 儀表板</h1>
+      <div class="author-credit">
+        <div style="opacity: 0.95;">作者：Derek 的路亞尋鱸日記</div>
+        <div style="margin-top: 4px; opacity: 0.8;" id="lastUpdateDate">資料讀取中...</div>
+        <div style="margin-top: 2px; opacity: 0.8;" id="contactCredit">聯絡：ccjack@gmail.com</div>
+      </div>
+      <div class="toolbar">
+        <div class="field">
+          <label for="categorySelect">分類(路亞/非路亞)</label>
+          <select id="categorySelect">
+            <option value="all">全部</option>
+            <option value="lure">路亞</option>
+            <option value="non_lure">非路亞</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="shortsSelect">分類(Shorts/非Shorts)</label>
+          <select id="shortsSelect">
+            <option value="all">全部</option>
+            <option value="shorts">Shorts</option>
+            <option value="non_shorts">非 Shorts</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="startMonthSelect">起始月份</label>
+          <select id="startMonthSelect"></select>
+        </div>
+        <div class="field">
+          <label for="endMonthSelect">結束月份</label>
+          <select id="endMonthSelect"></select>
+        </div>
+        <div class="field">
+          <label for="channelSearchInput">搜尋頻道</label>
+          <div class="toolbar-search-wrap">
+            <input type="text" class="toolbar-search-input" id="channelSearchInput" placeholder="輸入名稱..." onkeydown="if(event.key==='Enter') handleChannelSearch()">
+            <button class="toolbar-search-btn" onclick="handleChannelSearch()">搜尋</button>
+          </div>
+          <div id="searchMessage" style="margin-top: 6px; font-size: 13px; color: #ffeb3b; display: none; font-weight: 700; line-height: 1.4;"></div>
+        </div>
+      </div>
+      <div class="error-banner" id="errorBanner"></div>
+    </section>
+
+    <div class="modal-overlay" id="channelRequestModal" role="dialog" aria-modal="true" aria-labelledby="channelRequestTitle">
+      <div class="modal-card">
+        <h2 id="channelRequestTitle" style="margin-top: 0; display: flex; align-items: center; gap: 8px;">
+          <span>🎣</span> 申請加入頻道清單
+        </h2>
+        <div id="channelRequestNotice" style="background: #fff8e1; border-left: 4px solid #ffb300; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 13px; color: #5d4037; line-height: 1.6;">
+          <strong>⚠️ 審核提醒：</strong><br>
+          目前資料清單中找不到此頻道。請透過下方按鈕寄信給管理者或複製申請資訊，經確認為<strong>台灣釣魚頻道</strong>後即會加入追蹤清單。
+        </div>
+        <div class="modal-field">
+          <label for="reqChannelName">頻道名稱或關鍵字 <span style="color: var(--danger);">*</span></label>
+          <input type="text" id="reqChannelName" placeholder="例如：某某釣魚">
+        </div>
+        <div class="modal-field">
+          <label for="reqChannelUrl">YouTube 頻道網址或 Channel ID (選填)</label>
+          <input type="text" id="reqChannelUrl" placeholder="例如：https://www.youtube.com/@channelName 或 UCxxxx...">
+          <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">提供頻道連結或 ID 可加快管理者審核確認的速度</div>
+        </div>
+        <div id="channelRequestMsg" style="margin-bottom: 16px; font-size: 13px; font-weight: 700; display: none;"></div>
+        <div class="modal-actions">
+          <button class="btn-secondary" type="button" onclick="closeChannelRequestModal()">取消</button>
+          <button class="btn-secondary" type="button" id="btnCopyChannelRequest" onclick="copyChannelRequest()">複製申請資訊</button>
+          <button class="btn-primary" type="button" id="btnSubmitChannelRequest" onclick="submitChannelRequest()">寄信申請加入</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="content">
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <div class="two-col">
+        <section class="panel">
+          <h2>頻道平均點閱數 Top 10</h2>
+          <div class="subhead" id="topChannelsRange"></div>
+          <div class="chart-list" id="topChannelsChart"></div>
+        </section>
+        <section class="panel">
+          <h2>訂閱數 Top 10</h2>
+          <div class="subhead" id="topSubscribersRange"></div>
+          <div class="chart-list" id="topSubscribersChart"></div>
+        </section>
+      </div>
+
+      <div class="two-col">
+        <section class="panel">
+          <h2>每月發片趨勢</h2>
+          <div class="subhead" id="monthlyPublishRange"></div>
+          <div class="trend-wrap" id="monthlyPublishTrend"></div>
+        </section>
+        <section class="panel">
+          <h2>每月點閱趨勢</h2>
+          <div class="subhead" id="monthlyViewsRange"></div>
+          <div class="trend-wrap" id="monthlyViewsTrend"></div>
+        </section>
+      </div>
+
+      <div class="two-col">
+        <section class="panel">
+          <h2>熱門頻道</h2>
+          <div class="subhead" id="growthRange"></div>
+          <div class="chart-list" id="growthChart"></div>
+          <div class="footnote">以所選區間起迄月份的訂閱數快照比較成長率。</div>
+        </section>
+        <section class="panel">
+          <h2>熱門影片 (點閱數)</h2>
+          <div class="subhead" id="topVideosRange"></div>
+          <div id="topVideosTable" class="table-wrap"></div>
+        </section>
+      </div>
+
+      <div class="two-col">
+        <section class="panel">
+          <h2>熱門影片 (按讚數)</h2>
+          <div class="subhead" id="topLikesRange"></div>
+          <div id="topLikesTable" class="table-wrap"></div>
+        </section>
+        <section class="panel">
+          <h2>熱門影片 (留言數)</h2>
+          <div class="subhead" id="topCommentsRange"></div>
+          <div id="topCommentsTable" class="table-wrap"></div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2>單一頻道動態</h2>
+        <div class="subhead" id="channelDetailRange"></div>
+        <div class="panel-toolbar">
+          <div class="panel-field">
+            <label for="channelSelect">單一頻道</label>
+            <select id="channelSelect"></select>
+          </div>
+        </div>
+        <div class="channel-panels">
+          <div>
+            <h3>每月影片總點閱數</h3>
+            <div class="trend-wrap" id="channelViewsTrend"></div>
+          </div>
+          <div>
+            <h3>每月發佈影片數</h3>
+            <div class="trend-wrap" id="channelPublishTrend"></div>
+          </div>
+          <div>
+            <h3>每月訂閱人數趨勢</h3>
+            <div class="trend-wrap" id="channelSubscriberTrend"></div>
+          </div>
+        </div>
+        <div id="channelTopVideos" class="table-wrap" style="margin-top: 24px;"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="./engine.js"></script>
+  <script>
+    var state = {
+      store: null,
+      meta: {},
+      controls: null,
+      overview: null,
+      channels: [],
+      channelDetail: null,
+      sectionData: {
+        topChannels: [],
+        topSubscribers: [],
+        growth: [],
+        topVideos: [],
+        topLikes: [],
+        topComments: [],
+        channelTopVideos: [],
+      },
+      sectionStatus: {
+        topChannels: { hasMore: false, loading: false },
+        topSubscribers: { hasMore: false, loading: false },
+        growth: { hasMore: false, loading: false },
+        topVideos: { hasMore: false, loading: false },
+        topLikes: { hasMore: false, loading: false },
+        topComments: { hasMore: false, loading: false },
+        channelTopVideos: { hasMore: false, loading: false },
+      }
+    };
+
+    var els = {
+      loadingOverlay: document.getElementById("loadingOverlay"),
+      loadingText: document.getElementById("loadingText"),
+      errorBanner: document.getElementById("errorBanner"),
+      categorySelect: document.getElementById("categorySelect"),
+      shortsSelect: document.getElementById("shortsSelect"),
+      startMonthSelect: document.getElementById("startMonthSelect"),
+      endMonthSelect: document.getElementById("endMonthSelect"),
+      channelSelect: document.getElementById("channelSelect"),
+      lastUpdateDate: document.getElementById("lastUpdateDate"),
+      contactCredit: document.getElementById("contactCredit"),
+      statsGrid: document.getElementById("statsGrid"),
+      topChannelsRange: document.getElementById("topChannelsRange"),
+      topSubscribersRange: document.getElementById("topSubscribersRange"),
+      monthlyPublishRange: document.getElementById("monthlyPublishRange"),
+      monthlyViewsRange: document.getElementById("monthlyViewsRange"),
+      growthRange: document.getElementById("growthRange"),
+      topVideosRange: document.getElementById("topVideosRange"),
+      topLikesRange: document.getElementById("topLikesRange"),
+      topCommentsRange: document.getElementById("topCommentsRange"),
+      channelDetailRange: document.getElementById("channelDetailRange"),
+      topChannelsChart: document.getElementById("topChannelsChart"),
+      topSubscribersChart: document.getElementById("topSubscribersChart"),
+      monthlyPublishTrend: document.getElementById("monthlyPublishTrend"),
+      monthlyViewsTrend: document.getElementById("monthlyViewsTrend"),
+      growthChart: document.getElementById("growthChart"),
+      topVideosTable: document.getElementById("topVideosTable"),
+      topLikesTable: document.getElementById("topLikesTable"),
+      topCommentsTable: document.getElementById("topCommentsTable"),
+      channelViewsTrend: document.getElementById("channelViewsTrend"),
+      channelPublishTrend: document.getElementById("channelPublishTrend"),
+      channelSubscriberTrend: document.getElementById("channelSubscriberTrend"),
+      channelTopVideos: document.getElementById("channelTopVideos"),
+      channelSearchInput: document.getElementById("channelSearchInput"),
+      channelRequestModal: document.getElementById("channelRequestModal"),
+    };
+
+    var expandableConfigs = {
+      topChannels: { batchSize: 20 },
+      topSubscribers: { batchSize: 20 },
+      growth: { batchSize: 20 },
+      topVideos: { batchSize: 24 },
+      topLikes: { batchSize: 24 },
+      topComments: { batchSize: 24 },
+      channelTopVideos: { batchSize: 20 },
+    };
+
+    function showLoading(text) {
+      els.loadingText.textContent = text;
+      els.loadingOverlay.classList.add("active");
+    }
+
+    function hideLoading() {
+      els.loadingOverlay.classList.remove("active");
+    }
+
+    function showError(message) {
+      els.errorBanner.textContent = message;
+      els.errorBanner.classList.add("active");
+    }
+
+    function clearError() {
+      els.errorBanner.textContent = "";
+      els.errorBanner.classList.remove("active");
+    }
+
+    function escapeJsString(str) {
+      if (!str) return "";
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    function getContactEmail() {
+      return (state.meta && state.meta.contact_email) || "ccjack@gmail.com";
+    }
+
+    function getRequestFormUrl() {
+      return (state.meta && state.meta.request_form_url) ? String(state.meta.request_form_url).trim() : "";
+    }
+
+    function handleChannelSearch() {
+      var rawQuery = (els.channelSearchInput.value || "").trim();
+      var query = rawQuery.toLowerCase();
+      var msgEl = document.getElementById("searchMessage");
+      msgEl.style.display = "none";
+      if (!query) return;
+
+      var found = null;
+      for (var i = 0; i < state.channels.length; i++) {
+        var ch = state.channels[i];
+        if (ch.channel_name && ch.channel_name.toLowerCase().indexOf(query) !== -1) {
+          found = ch;
+          break;
+        }
+      }
+
+      if (found) {
+        selectChannel(found.channel_id);
+      } else {
+        msgEl.innerHTML = "找不到頻道「" + escapeHtml(rawQuery) + "」。" +
+          " <a href=\"javascript:void(0)\" style=\"color: #64b5f6; text-decoration: underline; margin-left: 6px; cursor: pointer;\" onclick=\"openChannelRequestModal('" + escapeJsString(rawQuery) + "')\">點此申請加入清單</a>";
+        msgEl.style.display = "block";
+        openChannelRequestModal(rawQuery);
+      }
+    }
+
+    function openChannelRequestModal(query) {
+      var modal = els.channelRequestModal;
+      var nameInput = document.getElementById("reqChannelName");
+      var urlInput = document.getElementById("reqChannelUrl");
+      var msgEl = document.getElementById("channelRequestMsg");
+      var submitBtn = document.getElementById("btnSubmitChannelRequest");
+      var noticeEl = document.getElementById("channelRequestNotice");
+      var formUrl = getRequestFormUrl();
+
+      if (formUrl) {
+        submitBtn.textContent = "前往表單申請";
+        noticeEl.innerHTML = "<strong>⚠️ 審核提醒：</strong><br>目前資料清單中找不到此頻道。點擊「前往表單申請」後，經管理者確認為<strong>台灣釣魚頻道</strong>即會加入追蹤清單。";
+      } else {
+        submitBtn.textContent = "寄信申請加入";
+        noticeEl.innerHTML = "<strong>⚠️ 審核提醒：</strong><br>目前資料清單中找不到此頻道。請透過下方按鈕寄信給管理者或複製申請資訊，經確認為<strong>台灣釣魚頻道</strong>後即會加入追蹤清單。";
+      }
+
+      var q = (query || (els.channelSearchInput && els.channelSearchInput.value) || "").trim();
+
+      if (q.indexOf("http") === 0 || q.indexOf("UC") === 0 || q.indexOf("@") === 0) {
+        urlInput.value = q;
+        nameInput.value = "";
+      } else {
+        nameInput.value = q;
+        urlInput.value = "";
+      }
+
+      msgEl.style.display = "none";
+      msgEl.textContent = "";
+      modal.classList.add("active");
+
+      if (nameInput.value) {
+        urlInput.focus();
+      } else {
+        nameInput.focus();
+      }
+    }
+
+    function closeChannelRequestModal() {
+      els.channelRequestModal.classList.remove("active");
+      var msgEl = document.getElementById("channelRequestMsg");
+      msgEl.style.display = "none";
+    }
+
+    function buildRequestSummary() {
+      var channelName = (document.getElementById("reqChannelName").value || "").trim();
+      var channelUrl = (document.getElementById("reqChannelUrl").value || "").trim();
+      var searchQuery = (els.channelSearchInput && els.channelSearchInput.value || "").trim();
+      var lines = ["【台灣釣魚 YouTube 儀表板 - 申請加入頻道】"];
+      if (channelName) lines.push("頻道名稱：" + channelName);
+      if (channelUrl) lines.push("頻道網址 / ID：" + channelUrl);
+      if (searchQuery && searchQuery !== channelName && searchQuery !== channelUrl) {
+        lines.push("搜尋關鍵字：" + searchQuery);
+      }
+      return lines.join("\n");
+    }
+
+    async function copyChannelRequest() {
+      var msgEl = document.getElementById("channelRequestMsg");
+      var nameInput = document.getElementById("reqChannelName");
+      var urlInput = document.getElementById("reqChannelUrl");
+      if (!nameInput.value.trim() && !urlInput.value.trim()) {
+        msgEl.style.color = "var(--danger)";
+        msgEl.textContent = "請先輸入頻道名稱或 YouTube 連結/ID";
+        msgEl.style.display = "block";
+        return;
+      }
+
+      var text = buildRequestSummary() + "\n聯絡信箱：" + getContactEmail();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          msgEl.style.color = "var(--accent)";
+          msgEl.textContent = "已複製申請資訊，可直接貼上寄送給管理者！";
+          msgEl.style.display = "block";
+        } else {
+          window.prompt("請手動複製以下申請資訊：", text);
+        }
+      } catch (err) {
+        window.prompt("請手動複製以下申請資訊：", text);
+      }
+    }
+
+    function submitChannelRequest() {
+      var nameInput = document.getElementById("reqChannelName");
+      var urlInput = document.getElementById("reqChannelUrl");
+      var msgEl = document.getElementById("channelRequestMsg");
+      var formUrl = getRequestFormUrl();
+
+      var channelName = (nameInput.value || "").trim();
+      var channelUrl = (urlInput.value || "").trim();
+
+      if (formUrl) {
+        var targetUrl = formUrl;
+        var entryName = (state.meta && state.meta.request_form_entry_name) ? String(state.meta.request_form_entry_name).trim() : "";
+        var entryUrl = (state.meta && state.meta.request_form_entry_url) ? String(state.meta.request_form_entry_url).trim() : "";
+        if ((entryName && channelName) || (entryUrl && channelUrl)) {
+          try {
+            var parsed = new URL(formUrl);
+            parsed.searchParams.set("usp", "pp_url");
+            if (entryName && channelName) parsed.searchParams.set(entryName, channelName);
+            if (entryUrl && channelUrl) parsed.searchParams.set(entryUrl, channelUrl);
+            targetUrl = parsed.toString();
+          } catch (err) {
+            targetUrl = formUrl;
+          }
+        }
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
+        closeChannelRequestModal();
+        return;
+      }
+
+      if (!channelName && !channelUrl) {
+        msgEl.style.color = "var(--danger)";
+        msgEl.textContent = "請輸入頻道名稱或 YouTube 連結/ID";
+        msgEl.style.display = "block";
+        return;
+      }
+
+      var subject = "[台灣釣魚 YouTube 儀表板] 申請加入頻道：" + (channelName || channelUrl);
+      var body = buildRequestSummary() + "\n\n（送出前可補充說明，確認為台灣釣魚頻道後將加入追蹤清單）";
+      var mailtoUrl = "mailto:" + encodeURIComponent(getContactEmail()) +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+      window.location.href = mailtoUrl;
+
+      msgEl.style.color = "var(--accent)";
+      msgEl.textContent = "已開啟郵件程式。若未自動開啟，請點「複製申請資訊」後寄至 " + getContactEmail();
+      msgEl.style.display = "block";
+    }
+
+    function formatNumber(value) {
+      var number = Number(value || 0);
+      return number.toLocaleString("zh-TW");
+    }
+
+    function rangeText() {
+      return "區間: " + els.startMonthSelect.value + " ~ " + els.endMonthSelect.value;
+    }
+
+    function categoryLabel() {
+      var opt1 = els.categorySelect.options[els.categorySelect.selectedIndex];
+      var opt2 = els.shortsSelect.options[els.shortsSelect.selectedIndex];
+      return ((opt1 && opt1.text) || "全部") + " / " + ((opt2 && opt2.text) || "全部");
+    }
+
+    function fillMonthSelect(select, months, selected) {
+      var safeMonths = months || [];
+      select.innerHTML = safeMonths.map(function(month) {
+        return '<option value="' + month + '"' + (month === selected ? " selected" : "") + '>' + month + "</option>";
+      }).join("");
+    }
+
+    function fillChannelSelect(channels, selected) {
+      var safeChannels = channels || [];
+      els.channelSelect.innerHTML = safeChannels.map(function(channel) {
+        var label = channel.channel_name || channel.channel_id;
+        var isSelected = channel.channel_id === selected ? " selected" : "";
+        return '<option value="' + channel.channel_id + '"' + isSelected + ">" + escapeHtml(label) + "</option>";
+      }).join("");
+    }
+
+    function escapeHtml(text) {
+      return String(text === null || text === undefined ? "" : text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderStats(stats) {
+      var safeStats = stats || [];
+      els.statsGrid.innerHTML = safeStats.map(function(item) {
+        return '<div class="stat-card"><div class="stat-label">' + escapeHtml(item.label) +
+        '</div><div class="stat-value">' + formatNumber(item.value) + "</div></div>";
+      }).join("");
+    }
+
+    function renderBarChart(target, rows, formatter, sectionKey) {
+      var safeRows = Array.isArray(rows) ? rows : [];
+      if (safeRows.length === 0) {
+        target.innerHTML = '<div class="empty">目前沒有資料</div>';
+        return;
+      }
+      if (!formatter) formatter = formatNumber;
+
+      var maxValue = 1;
+      safeRows.forEach(function(row) {
+        var v = Number(row.value || 0);
+        if (v > maxValue) maxValue = v;
+      });
+
+      var chartHtml = safeRows.map(function(row) {
+        var width = Math.max(2, Math.round((Number(row.value || 0) / maxValue) * 100));
+        var valueLabel = row.value_label || formatter(row.value);
+        var labelHtml = escapeHtml(row.label);
+        if (row.channel_id) {
+          labelHtml = '<span class="bar-label clickable" onclick="selectChannel(\'' + row.channel_id + '\')">' + labelHtml + '</span>';
+        } else {
+          labelHtml = '<span class="bar-label">' + labelHtml + '</span>';
+        }
+        return (
+          '<div class="bar-row">' +
+            labelHtml +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + width + '%"></div></div>' +
+            '<div class="bar-value">' + escapeHtml(valueLabel) + "</div>" +
+          "</div>"
+        );
+      }).join("");
+
+      var status = state.sectionStatus[sectionKey];
+      var buttonHtml = "";
+      if (status && status.hasMore) {
+        buttonHtml = '<div class="section-actions"><button class="more-button" type="button" onclick="loadMore(\'' + sectionKey + '\')">' +
+          (status.loading ? "載入中..." : "顯示更多") +
+          "</button></div>";
+      } else if (safeRows.length > 10) {
+        buttonHtml = '<div class="section-actions"><span class="footnote">已顯示全部資料</span></div>';
+      }
+      target.innerHTML = chartHtml + buttonHtml;
+    }
+
+    function selectChannel(channelId) {
+      if (!channelId) return;
+      els.channelSelect.value = channelId;
+      refreshChannelDetail();
+
+      var headers = document.querySelectorAll('.panel h2');
+      for (var i = 0; i < headers.length; i++) {
+        if (headers[i].textContent.indexOf("單一頻道動態") !== -1) {
+          headers[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+          break;
+        }
+      }
+    }
+
+    function renderLineChart(target, rows, formatter) {
+      if (!rows || rows.length === 0) {
+        target.innerHTML = '<div class="empty">目前沒有資料</div>';
+        return;
+      }
+      if (!formatter) formatter = formatNumber;
+      var values = rows.map(function(row) { return Number(row.value || 0); });
+      var max = Math.max.apply(null, values);
+      if (max < 1) max = 1;
+      var min = Math.min.apply(null, values);
+      if (min > 0) min = 0;
+
+      var width = 720;
+      var height = 240;
+      var padLeft = 42;
+      var padRight = 14;
+      var padTop = 18;
+      var padBottom = 38;
+      var plotWidth = width - padLeft - padRight;
+      var plotHeight = height - padTop - padBottom;
+      var span = Math.max(max - min, 1);
+
+      var points = rows.map(function(row, index) {
+        var x = padLeft + (rows.length === 1 ? plotWidth / 2 : (plotWidth * index) / (rows.length - 1));
+        var y = padTop + ((max - Number(row.value || 0)) / span) * plotHeight;
+        return { x: x, y: y, label: row.label, value: row.value };
+      });
+
+      var line = points.map(function(point) { return point.x + "," + point.y; }).join(" ");
+      var gridLines = [0, 0.25, 0.5, 0.75, 1].map(function(ratio) {
+        var y = padTop + plotHeight * ratio;
+        return '<line class="trend-grid" x1="' + padLeft + '" y1="' + y + '" x2="' + (width - padRight) + '" y2="' + y + '"></line>';
+      }).join("");
+
+      var step = Math.ceil(rows.length / 12);
+      var dots = points.map(function(point, index) {
+        var circle = '<circle class="trend-dot" cx="' + point.x + '" cy="' + point.y + '" r="4"></circle>';
+        var labelHtml = "";
+        if (index % step === 0 || index === points.length - 1) {
+          var displayLabel = point.label;
+          if (index > 0 && displayLabel.length === 7) {
+            var prevLabel = rows[index - 1].label;
+            if (displayLabel.substring(0, 4) === prevLabel.substring(0, 4) && displayLabel.substring(5, 7) !== "01") {
+              displayLabel = displayLabel.substring(5);
+            }
+          }
+          labelHtml = '<text class="trend-label" x="' + point.x + '" y="' + (height - 12) + '" text-anchor="middle">' + escapeHtml(displayLabel) + '</text>';
+        }
+        return circle + labelHtml;
+      }).join("");
+
+      var maxIdx = 0, minIdx = 0;
+      for (var i = 1; i < points.length; i++) {
+        if (points[i].value > points[maxIdx].value) maxIdx = i;
+        if (points[i].value < points[minIdx].value) minIdx = i;
+      }
+
+      var labeledIndices = [points.length - 1];
+      if (labeledIndices.indexOf(maxIdx) === -1) labeledIndices.push(maxIdx);
+      if (labeledIndices.indexOf(minIdx) === -1) labeledIndices.push(minIdx);
+
+      var valueLabels = labeledIndices.map(function(idx) {
+        var p = points[idx];
+        var cls = "trend-value";
+        if (idx === maxIdx) cls += " max";
+        else if (idx === minIdx) cls += " min";
+        else if (idx === points.length - 1) cls += " latest";
+
+        return '<text class="' + cls + '" x="' + p.x + '" y="' + Math.max(14, p.y - 10) + '" text-anchor="middle">' + escapeHtml(formatter(p.value)) + "</text>";
+      }).join("");
+
+      target.innerHTML =
+        '<svg class="trend-svg" viewBox="0 0 ' + width + " " + height + '" preserveAspectRatio="none">' +
+          gridLines +
+          '<polyline class="trend-path" points="' + line + '"></polyline>' +
+          dots +
+          valueLabels +
+        "</svg>";
+    }
+
+    function renderTopVideos(rows, sectionKey) {
+      var safeRows = Array.isArray(rows) ? rows : [];
+      var target;
+      if (sectionKey === "channelTopVideos") target = els.channelTopVideos;
+      else if (sectionKey === "topVideos") target = els.topVideosTable;
+      else if (sectionKey === "topLikes") target = els.topLikesTable;
+      else if (sectionKey === "topComments") target = els.topCommentsTable;
+
+      var isChannelMode = (sectionKey === "channelTopVideos");
+
+      if (safeRows.length === 0) {
+        target.innerHTML = isChannelMode ? '<div class="empty">此頻道在該區間沒有影片資料</div>' : '<div class="empty">目前沒有資料</div>';
+        return;
+      }
+
+      var body = safeRows.map(function(row, index) {
+        var title = row.title || row.video_id;
+        var channel = row.channel_name || row.channel_id;
+        var url = "https://www.youtube.com/watch?v=" + row.video_id;
+        var channelHtml = "";
+        if (!isChannelMode) {
+          channelHtml = "<td>";
+          var label = escapeHtml(channel);
+          if (row.channel_id) {
+            channelHtml += '<span class="clickable" style="color:var(--accent-3); font-weight:700; cursor:pointer;" onclick="selectChannel(\'' + row.channel_id + '\')">' + label + '</span>';
+          } else {
+            channelHtml += label;
+          }
+          channelHtml += "</td>";
+        }
+
+        return (
+          "<tr>" +
+            "<td>" + (index + 1) + "</td>" +
+            '<td><a href="' + url + '" target="_blank" rel="noreferrer">' + escapeHtml(title) + "</a></td>" +
+            channelHtml +
+            "<td>" + escapeHtml(row.publish_date || "") + "</td>" +
+            "<td>" + formatNumber(row.max_views) + "</td>" +
+            "<td>" + formatNumber(row.max_likes) + "</td>" +
+            "<td>" + formatNumber(row.max_comments) + "</td>" +
+          "</tr>"
+        );
+      }).join("");
+
+      var status = state.sectionStatus[sectionKey];
+      var buttonHtml = "";
+      if (status && status.hasMore) {
+        buttonHtml = '<div class="section-actions"><button class="more-button" type="button" onclick="loadMore(\'' + sectionKey + '\')">' +
+          (status.loading ? "載入中..." : "顯示更多") +
+          "</button></div>";
+      } else if (safeRows.length > 12) {
+        buttonHtml = '<div class="section-actions"><span class="footnote">已顯示全部資料</span></div>';
+      }
+
+      var headerHtml = isChannelMode ? '<h3>單一頻道熱門影片</h3>' : '';
+      var tableHeader = isChannelMode
+        ? "<thead><tr><th>#</th><th>影片標題</th><th>發佈日期</th><th>點閱數</th><th>按讚</th><th>留言</th></tr></thead>"
+        : "<thead><tr><th>#</th><th>影片標題</th><th>頻道</th><th>發佈日期</th><th>點閱數</th><th>按讚</th><th>留言</th></tr></thead>";
+      target.innerHTML =
+        headerHtml +
+        '<table class="video-table">' +
+          tableHeader +
+          "<tbody>" + body + "</tbody>" +
+        "</table>" + buttonHtml;
+    }
+
+    function loadMore(key) {
+      var status = state.sectionStatus[key];
+      var config = expandableConfigs[key];
+      if (!state.store || !status || !config || status.loading || !status.hasMore) return;
+
+      status.loading = true;
+      try {
+        var opts = {
+          section: key,
+          category: els.categorySelect.value,
+          is_shorts: els.shortsSelect.value,
+          start_month: els.startMonthSelect.value,
+          end_month: els.endMonthSelect.value,
+          limit: config.batchSize,
+          offset: state.sectionData[key].length
+        };
+        if (key === "channelTopVideos") {
+          opts.channel_id = els.channelSelect.value;
+        }
+        var payload = state.store.getSectionDetails(opts);
+        var newRows = payload.rows || [];
+        state.sectionData[key] = state.sectionData[key].concat(newRows);
+        status.hasMore = Boolean(payload.has_more);
+      } catch (error) {
+        console.error("loadMore failed:", error);
+        showError("載入更多資料失敗: " + (error.message || error));
+      } finally {
+        status.loading = false;
+        if (key === "topVideos" || key === "topLikes" || key === "topComments" || key === "channelTopVideos") {
+          renderTopVideos(state.sectionData[key], key);
+        } else if (key === "growth") {
+          renderBarChart(els.growthChart, state.sectionData[key], function(value) { return Number(value || 0).toFixed(1) + "%"; }, key);
+        } else if (key === "topChannels") {
+          renderBarChart(els.topChannelsChart, state.sectionData[key], formatNumber, key);
+        } else if (key === "topSubscribers") {
+          renderBarChart(els.topSubscribersChart, state.sectionData[key], formatNumber, key);
+        }
+      }
+    }
+
+    function renderOverview() {
+      var overview = state.overview;
+      if (!overview) return;
+
+      if (overview.latest_statistics_date) {
+        els.lastUpdateDate.textContent = "資料最後更新日：" + overview.latest_statistics_date;
+      } else {
+        els.lastUpdateDate.textContent = "";
+      }
+
+      var subtitle = rangeText() + " | 分類(路亞/非路亞): " + categoryLabel();
+      els.topChannelsRange.textContent = subtitle;
+      els.topSubscribersRange.textContent = subtitle;
+      els.monthlyPublishRange.textContent = subtitle;
+      els.monthlyViewsRange.textContent = subtitle;
+      els.growthRange.textContent = subtitle;
+      els.topVideosRange.textContent = subtitle;
+      els.topLikesRange.textContent = subtitle;
+      els.topCommentsRange.textContent = subtitle;
+      els.channelDetailRange.textContent = subtitle;
+
+      renderStats(overview.stats || []);
+      renderBarChart(els.topChannelsChart, state.sectionData.topChannels, formatNumber, "topChannels");
+      renderBarChart(els.topSubscribersChart, state.sectionData.topSubscribers, formatNumber, "topSubscribers");
+      renderLineChart(els.monthlyPublishTrend, overview.monthly_publish_trend || []);
+      renderLineChart(els.monthlyViewsTrend, overview.monthly_views_trend || []);
+      renderBarChart(els.growthChart, state.sectionData.growth, function(value) { return Number(value || 0).toFixed(1) + "%"; }, "growth");
+      renderTopVideos(state.sectionData.topVideos, "topVideos");
+      renderTopVideos(state.sectionData.topLikes, "topLikes");
+      renderTopVideos(state.sectionData.topComments, "topComments");
+    }
+
+    function renderChannelDetail() {
+      var detail = state.channelDetail;
+      if (!detail) return;
+      renderLineChart(els.channelViewsTrend, detail.views_by_publish_month || []);
+      renderLineChart(els.channelPublishTrend, detail.publish_count_by_month || []);
+      renderLineChart(els.channelSubscriberTrend, detail.subscriber_trend_by_month || []);
+      renderTopVideos(state.sectionData.channelTopVideos, "channelTopVideos");
+    }
+
+    function logEvent() {
+      // 靜態版不寫入後端日誌
+    }
+
+    function applyOverviewSections(overview) {
+      var totals = overview.totals || {};
+      state.sectionData.topChannels = overview.top_channels || [];
+      state.sectionData.topSubscribers = overview.top_subscribers || [];
+      state.sectionData.growth = overview.fastest_subscriber_growth || [];
+      state.sectionData.topVideos = overview.top_videos || [];
+      state.sectionData.topLikes = overview.top_likes || [];
+      state.sectionData.topComments = overview.top_comments || [];
+
+      ["topChannels", "topSubscribers", "growth", "topVideos", "topLikes", "topComments"].forEach(function(key) {
+        var total = typeof totals[key] === "number" ? totals[key] : state.sectionData[key].length;
+        state.sectionStatus[key].hasMore = state.sectionData[key].length < total;
+        state.sectionStatus[key].loading = false;
+      });
+    }
+
+    function loadChannelDetail(channelId) {
+      if (!channelId || !state.store) {
+        state.channelDetail = {
+          views_by_publish_month: [],
+          publish_count_by_month: [],
+          subscriber_trend_by_month: [],
+          top_videos: [],
+          total_videos: 0,
+        };
+        state.sectionData.channelTopVideos = [];
+        state.sectionStatus.channelTopVideos.hasMore = false;
+        state.sectionStatus.channelTopVideos.loading = false;
+        renderChannelDetail();
+        return;
+      }
+
+      state.channelDetail = state.store.getChannelDetail({
+        channel_id: channelId,
+        category: els.categorySelect.value,
+        is_shorts: els.shortsSelect.value,
+        start_month: els.startMonthSelect.value,
+        end_month: els.endMonthSelect.value,
+      });
+      state.sectionData.channelTopVideos = state.channelDetail.top_videos || [];
+      var totalVideos = typeof state.channelDetail.total_videos === "number"
+        ? state.channelDetail.total_videos
+        : state.sectionData.channelTopVideos.length;
+      state.sectionStatus.channelTopVideos.hasMore = state.sectionData.channelTopVideos.length < totalVideos;
+      state.sectionStatus.channelTopVideos.loading = false;
+      renderChannelDetail();
+    }
+
+    function refreshAll(message) {
+      if (!state.store) return;
+      if (!message) message = "更新篩選資料中";
+      try {
+        clearError();
+        showLoading(message);
+
+        var preferredChannelId = els.channelSelect.value;
+        var overview = state.store.getOverview({
+          category: els.categorySelect.value,
+          is_shorts: els.shortsSelect.value,
+          start_month: els.startMonthSelect.value,
+          end_month: els.endMonthSelect.value,
+        });
+        var channelsPayload = state.store.getChannels({
+          category: els.categorySelect.value,
+          is_shorts: els.shortsSelect.value,
+        });
+
+        state.overview = overview;
+        state.channels = channelsPayload.channels || [];
+        applyOverviewSections(overview);
+        renderOverview();
+
+        var valid = false;
+        for (var i = 0; i < state.channels.length; i++) {
+          if (state.channels[i].channel_id === preferredChannelId) {
+            valid = true;
+            break;
+          }
+        }
+        var targetChannelId = valid
+          ? preferredChannelId
+          : ((overview && overview.default_channel_id) || (state.channels[0] && state.channels[0].channel_id) || "");
+
+        fillChannelSelect(state.channels, targetChannelId);
+        loadChannelDetail(targetChannelId);
+      } catch (error) {
+        console.error("refreshAll failed:", error);
+        showError("資料載入失敗: " + (error.message || error));
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function refreshChannelDetail() {
+      if (!state.store) return;
+      try {
+        clearError();
+        loadChannelDetail(els.channelSelect.value);
+      } catch (error) {
+        console.error("refreshChannelDetail failed:", error);
+        showError("頻道資料載入失敗: " + (error.message || error));
+      }
+    }
+
+    async function init() {
+      try {
+        clearError();
+        showLoading("載入儀表板資料中...");
+        var loaded = await window.DashboardEngine.loadDataset("./data");
+        state.store = loaded.store;
+        state.meta = loaded.meta || {};
+        els.contactCredit.textContent = "聯絡：" + getContactEmail();
+
+        state.controls = state.store.getStatisticsControls();
+        fillMonthSelect(els.startMonthSelect, state.controls.available_months || [], state.controls.default_range_start);
+        fillMonthSelect(els.endMonthSelect, state.controls.available_months || [], state.controls.default_range_end);
+        refreshAll("載入儀表板資料中...");
+      } catch (error) {
+        console.error("init failed:", error);
+        showError("初始化失敗: " + (error.message || error));
+        hideLoading();
+      }
+    }
+
+    var refreshTimer = null;
+    function debouncedRefreshAll(delay) {
+      if (refreshTimer) clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(function() {
+        refreshAll();
+      }, delay || 100);
+    }
+
+    els.categorySelect.addEventListener("change", function() { debouncedRefreshAll(30); });
+    els.shortsSelect.addEventListener("change", function() { debouncedRefreshAll(30); });
+    els.startMonthSelect.addEventListener("change", function() {
+      if (els.startMonthSelect.value > els.endMonthSelect.value) {
+        els.endMonthSelect.value = els.startMonthSelect.value;
+      }
+      debouncedRefreshAll(80);
+    });
+    els.endMonthSelect.addEventListener("change", function() {
+      if (els.endMonthSelect.value < els.startMonthSelect.value) {
+        els.startMonthSelect.value = els.endMonthSelect.value;
+      }
+      debouncedRefreshAll(80);
+    });
+    els.channelSelect.addEventListener("change", function() { refreshChannelDetail(); });
+
+    els.channelRequestModal.addEventListener("click", function(event) {
+      if (event.target === els.channelRequestModal) {
+        closeChannelRequestModal();
+      }
+    });
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape" && els.channelRequestModal.classList.contains("active")) {
+        closeChannelRequestModal();
+      }
+    });
+
+    window.addEventListener("error", function(event) {
+      showError("頁面發生錯誤: " + (event.message || "未知錯誤"));
+      hideLoading();
+    });
+
+    window.addEventListener("unhandledrejection", function(event) {
+      var message = (event.reason && event.reason.message) || event.reason || "未知錯誤";
+      showError("資料載入失敗: " + message);
+      hideLoading();
+    });
+
+    init();
+  </script>
+</body>
+</html>
